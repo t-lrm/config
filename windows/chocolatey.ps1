@@ -31,6 +31,7 @@ javaruntime `
 office365business `
 dbeaver `
 nodejs `
+todoist-desktop `
 -y
 
 choco install python -y
