@@ -15,10 +15,16 @@
     <nixos-wsl/modules>
   ];
 
+  # Don't know what is it but it was required to run pre-commit correctly
+  programs.nix-ld.enable = true;
+
   wsl.enable = true;
   wsl.defaultUser = "nixos";
 
+  virtualisation.docker.enable = true;
+
   environment.systemPackages = with pkgs; [
+    tree
     wget
     curl
     vim
@@ -27,6 +33,8 @@
     python3Packages.pip
     zip
     unzip
+    docker
+    xsel
   ];
 
   # This value determines the NixOS release from which the default
