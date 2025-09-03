@@ -24,3 +24,5 @@ Then reboot the computer and all the changes should apply.
 - Add a command in bash_profile to copy a file to clipboard
 - Add the configuration of Flow Launcher
 - Add a flow launcher shortcut to edit the config
+- Find an easy way to save the codes of my main PC for rust desk (maybe in 1Password?)
+- Set the middle click to open a new page
