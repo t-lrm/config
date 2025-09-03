@@ -1,4 +1,5 @@
 # Stolen from https://github.com/letsdoautomation/powershell/blob/main/Windows%2011%20pin%20software%20to%20taskbar/README.md
+# The whole purpose of this file is to pin applications to the taskbar (and hide the search icon)
 
 $taskbar_layout =
 @"

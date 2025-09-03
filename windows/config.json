@@ -1,0 +1,119 @@
+{
+    "default": {
+        "description": "Default configuration",
+        "version": "1.0.0",
+        "author": "baunky",
+        "settings": {
+            "languages": [
+                "en-US",
+                "fr-FR"
+            ],
+            "dateFormat": "dd/MM/yyyy",
+            "timeFormat": "HH:mm:ss",
+            "git": {
+                "core.sshCommand": "C:/Windows/System32/OpenSSH/ssh.exe",
+                "user.name": "Your Name",
+                "user.email": "you@example.com"
+            }
+        },
+        "packages": [
+            "googlechrome",
+            "firefox",
+            "tor-browser",
+            "spotify",
+            "libreoffice-fresh",
+            "winrar",
+            "greenshot",
+            "obs-studio",
+            "discord",
+            "vlc",
+            "python",
+            "git",
+            "openvpn"
+        ],
+        "wsl": {
+            "enabled": true,
+            "ditros": [
+                {
+                    "distroName": "NixOS",
+                    "downloadUrl": "https://github.com/nix-community/NixOS-WSL/releases/download/2411.6.0/nixos.wsl",
+                    "configScript": [
+                        "nix-shell -p curl",
+                        "# This code relies on URL which is not really a good practice in this case",
+                        "sudo curl -fsSL 'https://raw.githubusercontent.com/t-lrm/config/refs/heads/main/windows/wsl/nixos/configuration.nix' -o /etc/nixos/configuration.nix",
+                        "sudo curl -fsSL 'https://raw.githubusercontent.com/t-lrm/config/refs/heads/main/windows/wsl/.bash_profile' -o ~/.bash_profile",
+                        "sudo curl -fsSL 'https://raw.githubusercontent.com/t-lrm/config/refs/heads/main/windows/wsl/.bashrc' -o ~/.bashrc",
+                        "sudo nixos-rebuild switch",
+                        "nix flake update"
+                    ]
+                }
+            ]
+        }
+    },
+    "laptop": {
+        "description": "Default configuration",
+        "version": "1.0.0",
+        "author": "baunky",
+        "settings": {
+            "languages": [
+                "en-US",
+                "fr-FR"
+            ],
+            "dateFormat": "dd/MM/yyyy",
+            "timeFormat": "HH:mm:ss",
+            "git": {
+                "core.sshCommand": "C:/Windows/System32/OpenSSH/ssh.exe",
+                "user.name": "Your Name",
+                "user.email": "you@example.com"
+            }
+        },
+        "packages": [
+            "googlechrome",
+            "firefox",
+            "tor-browser",
+            "spotify",
+            "libreoffice-fresh",
+            "winrar",
+            "greenshot",
+            "obs-studio",
+            "discord",
+            "vlc",
+            "python",
+            "git"
+        ]
+    },
+    "gaming-only": {
+        "description": "Gaming-only configuration",
+        "version": "1.0.0",
+        "author": "baunky",
+        "settings": {
+            "languages": [
+                "fr-FR"
+            ],
+            "dateFormat": "dd/MM/yyyy",
+            "timeFormat": "HH:mm:ss"
+        },
+        "packages": [
+            "googlechrome",
+            "firefox",
+            "spotify",
+            "libreoffice-fresh",
+            "winrar",
+            "greenshot",
+            "obs-studio",
+            "discord",
+            "vlc",
+            "cpu-z",
+            "geforce-experience",
+            "steam",
+            "epicgameslauncher",
+            "unity-hub",
+            "rockstar-launcher",
+            "ubisoft-connect",
+            "minecraft-launcher",
+            "minecraft-launcher",
+            "valorant"
+        ],
+        "wsl": {}
+    }
+}
