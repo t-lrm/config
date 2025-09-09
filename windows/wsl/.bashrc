@@ -42,6 +42,53 @@ rc() {
   echo "Sourced $rc"
 }
 
+mkrepo() {
+  if [ $# -lt 1 ] || [ $# -gt 2 ]; then
+    echo "usage: mkrepo <git-url> [dir]" >&2
+    return 2
+  fi
+
+  git clone "$1" "$2"
+  cd "$2"
+
+  # Write files *inside* the new repo
+  cat > "AUTHORS" <<'EOF'
+First Name
+Family Name
+Login
+Email Address
+EOF
+
+  cat > ".gitignore" <<'EOF'
+*.a
+*.lib
+*.o
+*.obj
+*.out
+
+.idea/
+*~
+*.DotSettings.user
+EOF
+
+  cat > ".clang-format" <<'EOF'
+BasedOnStyle: LLVM
+IndentWidth: 4 # Use 4 spaces for indentation
+UseTab: Never # Do not use tab characters
+BreakBeforeBraces: Allman # Place braces on a separate line
+ColumnLimit: 80 # Maximum line width is 80 characters
+EOF
+
+  printf '# %s\n' "$2" > "README"
+
+  git add AUTHORS .gitignore README .clang-format
+  git commit -m "Add AUTHORS, .gitignore, README"
+}
+
+formatc() {
+  find . -iname '*.h' -o -iname '*.c' | xargs clang-format -i
+}
+
 # Extract archives
 extract () {
     if [ -f "$1" ] ; then
